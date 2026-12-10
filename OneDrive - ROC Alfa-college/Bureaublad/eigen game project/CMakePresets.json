@@ -1,0 +1,33 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "windows-ucrt64",
+      "displayName": "Windows (MSYS2 UCRT64)",
+      "description": "Build Vrijstad with the Windows Vulkan Win32 surface and MSYS2 UCRT64.",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/build/windows-ucrt64",
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      },
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "C:/msys64/ucrt64/bin/g++.exe",
+        "CMAKE_MAKE_PROGRAM": "C:/msys64/ucrt64/bin/mingw32-make.exe"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "windows-ucrt64",
+      "displayName": "Build Vrijstad (Windows UCRT64)",
+      "configurePreset": "windows-ucrt64"
+    }
+  ]
+}
